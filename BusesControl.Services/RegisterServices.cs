@@ -31,9 +31,9 @@ public static class RegisterServices
 
         builder.Services.AddStackExchangeRedisCache(options =>
         {
-            options.Configuration = appSettingsValue!.Redis.Host;
             options.ConfigurationOptions = new StackExchange.Redis.ConfigurationOptions
             {
+                EndPoints = { appSettingsValue!.Redis.Host },
                 ConnectTimeout = 1000,
                 AsyncTimeout = 1000,
             };
