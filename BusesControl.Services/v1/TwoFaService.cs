@@ -9,7 +9,6 @@ using BusesControl.Persistence.Repositories.Interfaces.v1;
 using BusesControl.Persistence.Repositories.v1;
 using BusesControl.Persistence.UnitOfWork;
 using BusesControl.Services.v1.Interfaces;
-using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Http;
 
 namespace BusesControl.Services.v1;
@@ -89,40 +88,5 @@ public class TwoFaService(
         { 
             Token = record.Token,
         };
-    }
-
-    public async Task<bool> ValidateTokenAsync(TwoFaValidateTokenRequest request)
-    {
-        var record = await _twoFaRepository.GetByTokenAsync(request.Token);
-        if (record is null || record.UserEmail != request.Email)
-            return false;
-
-        if (request.IpLocation != record.IpLocation)
-            return false;
-
-        if (DateTime.UtcNow > record.ExpirationAt)
-            return false;
-
-        record.Used = true;
-        _twoFaRepository.Update(record);
-        await _unitOfWork.CommitAsync();
-
-        return true;
-    }
-
-    public async Task<bool> CheckForNew(string ipLocation, TwoFaCheckForNewRequest request)
-    {
-        var checkForNew = await _twoFaRepository.ExistsTokenValidAsync(request.Email, ipLocation);
-        if (!checkForNew)
-        {
-            _notificationContext.SetNotification(
-                statusCode: StatusCodes.Status400BadRequest,
-                title: NotificationTitle.BadRequest,
-                details: Message.TwoFa.CheckForNew
-            );
-            return false;
-        }
-
-        return true;
     }
 }

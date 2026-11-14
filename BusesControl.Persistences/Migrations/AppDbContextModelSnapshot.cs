@@ -617,6 +617,14 @@ namespace BusesControl.Persistence.Migrations
                             Enabled = true,
                             Key = "automated-remove-export-expired",
                             Name = "Remove exportações expiradas do sistema e do azure"
+                        },
+                        new
+                        {
+                            Id = new Guid("305cff5f-527c-42a9-90b8-6d5ad636d514"),
+                            CreatedAt = new DateTime(2025, 8, 9, 14, 49, 0, 0, DateTimeKind.Unspecified),
+                            Enabled = false,
+                            Key = "two-fa-enabled",
+                            Name = "Exigir autenticação de dois fatores"
                         });
                 });
 

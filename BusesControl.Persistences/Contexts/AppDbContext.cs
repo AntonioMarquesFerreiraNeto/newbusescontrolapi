@@ -140,7 +140,8 @@ public class AppDbContext : IdentityDbContext<UserModel, IdentityRole<Guid>, Gui
             new FeatureFlagModel { Id = Guid.Parse("4f810771-5945-46ee-86e9-0b9f3cff186a"), Key = FeatureFlagKey.AutomatedContractFinalization, Name = "Finalização automática de contratos", CreatedAt = createdAtFixed, Enabled = true },
             new FeatureFlagModel { Id = Guid.Parse("c0e27d51-cd40-47ff-be6c-8b35afaa6d6d"), Key = FeatureFlagKey.AutomatedCancelProcessTermination, Name = "Cancelamento e encerramento de processos", CreatedAt = createdAtFixed, Enabled = true },
             new FeatureFlagModel { Id = Guid.Parse("a6bfe8a3-580f-4713-8b62-1c06558a83ae"), Key = FeatureFlagKey.AutomatedChangeWebhook, Name = "Atualização automática de webhooks", CreatedAt = createdAtFixed, Enabled = true },
-            new FeatureFlagModel { Id = Guid.Parse("9777feed-16c5-436f-ab2e-8d7ee1765475"), Key = FeatureFlagKey.AutomatedRemoveExportExpired, Name = "Remove exportações expiradas do sistema e do azure", CreatedAt = createdAtFixed, Enabled = true }
+            new FeatureFlagModel { Id = Guid.Parse("9777feed-16c5-436f-ab2e-8d7ee1765475"), Key = FeatureFlagKey.AutomatedRemoveExportExpired, Name = "Remove exportações expiradas do sistema e do azure", CreatedAt = createdAtFixed, Enabled = true },
+            new FeatureFlagModel { Id = Guid.Parse("305cff5f-527c-42a9-90b8-6d5ad636d514"), Key = FeatureFlagKey.TwoFaEnabled, Name = "Exigir autenticação de dois fatores", CreatedAt = createdAtFixed, Enabled = false }
         );
     }
 }

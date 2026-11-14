@@ -15,7 +15,6 @@ namespace BusesControl.Api.Controllers.v1
     [Route("api/v1/two/fa")]
     [AllowAnonymous]
     [EnableRateLimiting("two-fa-policy")]
-    [Obsolete("Processo não necessário para essa api")]
     public class TwoFaController(
         ITwoFaService _twoFaService,
         IValidator<TwoFaCheckForNewRequest> _twoFaCheckForNewRequestValidator,
@@ -23,43 +22,6 @@ namespace BusesControl.Api.Controllers.v1
         IValidator<TwoFaValidateCodeRequest> _twoFaValidateCodeRequestValidator
     ) : ControllerBase
     {
-        /// <summary>
-        /// Verifica a necessidade do processo de autenticação em dois fatores por e-mail
-        /// </summary>
-        [HttpPost("check/for/new")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CheckForNew([FromBody] TwoFaCheckForNewRequest request)
-        {
-            var validation = await ValidateModel.CheckIsValid(request, Request.Path, ModelState, _twoFaCheckForNewRequestValidator);
-            if (validation != null)
-                return BadRequest(validation);
-
-            var ip = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
-            await _twoFaService.CheckForNew(ip, request);
-
-            return NoContent();
-        }
-
-        /// <summary>
-        /// Cria nova entidade de autenticação em dois fatores
-        /// </summary>
-        [HttpPost("create")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
-        [EnableRateLimiting("auth-policy")]
-        public async Task<IActionResult> Create([FromBody] CreateTwoRequest request)
-        {
-            var validation = await ValidateModel.CheckIsValid(request, Request.Path, ModelState, _createTwoFaRequestValidator);
-            if (validation != null)
-                return BadRequest(validation);
-
-            var ip = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
-            await _twoFaService.CreateAsync(ip, request);
-
-            return NoContent();
-        }
-
         /// <summary>
         /// Validar código da autenticação em dois fatores
         /// </summary>

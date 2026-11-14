@@ -7,7 +7,5 @@ namespace BusesControl.Services.v1.Interfaces
     {
         Task<bool> CreateAsync(string ipLocation, CreateTwoRequest request);
         Task<TwoFaValidateCodeResponse> ValidateCodeAsync(TwoFaValidateCodeRequest request);
-        Task<bool> ValidateTokenAsync(TwoFaValidateTokenRequest request);
-        Task<bool> CheckForNew(string ipLocation, TwoFaCheckForNewRequest request);
     }
 }
