@@ -37,7 +37,8 @@ namespace BusesControl.Services.v1
             };
 
             using var httpClient = new HttpClient();
-            var httpResponse = await httpClient.PostAsJsonAsync($"{_appSettings.GoogleGemini.BaseUrl}/v1beta/models/gemini-2.0-flash:generateContent?key={_appSettings.GoogleGemini.ApiToken}", requestBody);
+            httpClient.DefaultRequestHeaders.Add("x-goog-api-key", _appSettings.GoogleGemini.ApiToken);
+            var httpResponse = await httpClient.PostAsJsonAsync($"{_appSettings.GoogleGemini.BaseUrl}/v1beta/models/gemini-3.5-flash-lite:generateContent", requestBody);
             if (!httpResponse.IsSuccessStatusCode)
             {
                 _notificationContext.SetNotification(
