@@ -28,8 +28,6 @@ public class UserService(
     IEmailService _emailService,
     ITokenService _tokenService,
     IUserRepository _userRepository,
-    ITwoFaService _twoFaService,
-    ITwoFaRepository _twoFaRepository,
     IResetPasswordSecurityCodeRepository _resetPasswordSecurityCodeRepository,
     UserManager<UserModel> _userManager
 ) : IUserService

@@ -21,8 +21,7 @@ public class SupportTicketService(
     IUserService _userService,
     ISupportTicketMessageService _supportTicketMessageService,
     ISupportTicketBusiness _supportTicketBusiness,
-    ISupportTicketRepository _supportTicketRepository,
-    ISupportTicketMessageRepository _supportTicketMessageRepository
+    ISupportTicketRepository _supportTicketRepository
 ) : ISupportTicketService
 {
     private async Task<string> GenerateReferenceUniqueAsync()

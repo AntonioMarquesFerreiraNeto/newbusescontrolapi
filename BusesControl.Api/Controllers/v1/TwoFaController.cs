@@ -17,8 +17,6 @@ namespace BusesControl.Api.Controllers.v1
     [EnableRateLimiting("two-fa-policy")]
     public class TwoFaController(
         ITwoFaService _twoFaService,
-        IValidator<TwoFaCheckForNewRequest> _twoFaCheckForNewRequestValidator,
-        IValidator<CreateTwoRequest> _createTwoFaRequestValidator,
         IValidator<TwoFaValidateCodeRequest> _twoFaValidateCodeRequestValidator
     ) : ControllerBase
     {

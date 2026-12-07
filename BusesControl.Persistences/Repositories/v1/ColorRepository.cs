@@ -47,24 +47,6 @@ public class ColorRepository(
         return await _context.Colors.AsNoTracking().SingleOrDefaultAsync(x => x.Id == id);
     }
 
-    public async Task<bool> CreateAsync(ColorModel record)
-    {
-        await _context.Colors.AddAsync(record);
-        return true;
-    }
-
-    public bool Update(ColorModel record)
-    {
-        _context.Colors.Update(record);
-        return true;
-    }
-
-    public bool Remove(ColorModel record)
-    {
-        _context.Colors.Remove(record);
-        return true;
-    }
-
     public async Task<bool> ExistsAsync(string color, Guid? id = null)
     {
         return await _context.Colors.AnyAsync(x => x.Color == color && x.Id != id);
