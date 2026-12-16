@@ -24,7 +24,7 @@ steps:
     displayName: 'Compilar aplicação'
 
   - script: dotnet publish BusesControl.Api/BusesControl.Api.csproj --configuration $(buildConfiguration) --no-restore --output $(Build.ArtifactStagingDirectory)/publish
-    displayName: 'Publicar API'
+    displayName: 'Gerar publicável'
 
   - task: PublishPipelineArtifact@1
     displayName: 'Disponibilizar artefato'
