@@ -1,6 +1,6 @@
 # Projeto .NET 8 com Arquitetura em Camadas
 
-Este projeto é uma aplicação .NET 8 para gerir contratos de locações de ônibus utilizando a arquitetura em camadas, seguindo boas práticas e padrões de mercado como Clean Architecture e Clean Code. Atualmente, o sistema está em processo de migração, com planos para incorporar padrões adicionais como Specification Pattern e Generic Repository.
+Este projeto é uma aplicação .NET 10 para gerir contratos de locações de ônibus utilizando a arquitetura em camadas, seguindo boas práticas e padrões de mercado como Clean Architecture e Clean Code. Atualmente, o sistema está em processo de migração, com planos para incorporar padrões adicionais como Specification Pattern e Generic Repository.
 
 ## Estrutura do Projeto
 
