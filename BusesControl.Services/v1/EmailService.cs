@@ -94,8 +94,7 @@ public class EmailService(
 
     public bool SendEmailStepCode(string email, string name, string code)
     {
-        var basePath = AppContext.BaseDirectory;
-        var templatePath = Path.Combine(basePath, "..", "..", "..", "..", "BusesControl.Services", "v1", "Templates", "TemplateCode.html");
+        var templatePath = Path.Combine(AppContext.BaseDirectory, "v1", "Templates", "TemplateCode.html");
         var template = File.ReadAllText(templatePath);
 
         var sendEmail = new SendEmailDTO
@@ -116,8 +115,7 @@ public class EmailService(
 
     public bool SendEmailTwoFaCode(string email, string code)
     {
-        var basePath = AppContext.BaseDirectory;
-        var templatePath = Path.Combine(basePath, "..", "..", "..", "..", "BusesControl.Services", "v1", "Templates", "TemplateTwoFaCode.html");
+        var templatePath = Path.Combine(AppContext.BaseDirectory, "v1", "Templates", "TemplateTwoFaCode.html");
         var template = File.ReadAllText(templatePath);
 
         var sendEmail = new SendEmailDTO
@@ -138,8 +136,7 @@ public class EmailService(
 
     public bool SendEmailForWelcomeUserRegistration(string email, string name)
     {
-        var basePath = AppContext.BaseDirectory;
-        var templatePath = Path.Combine(basePath, "..", "..", "..", "..", "BusesControl.Services", "v1", "Templates", "TemplateWelcomeUserRegistration.html");
+        var templatePath = Path.Combine(AppContext.BaseDirectory, "v1", "Templates", "TemplateWelcomeUserRegistration.html");
         var template = File.ReadAllText(templatePath);
 
         var sendEmail = new SendEmailDTO

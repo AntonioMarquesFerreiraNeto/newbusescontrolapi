@@ -150,8 +150,7 @@ public class PdfService(
 
     public async Task<PdfCoResponse> GeneratePdfFromTemplateAsync(CustomerContractModel customerContract)
     {
-        var basePath = AppContext.BaseDirectory;
-        var templatePath = Path.Combine(basePath, "..", "..", "..", "..", "BusesControl.Services", "v1", "Templates", "TemplateContract.html");
+        var templatePath = Path.Combine(AppContext.BaseDirectory, "v1", "Templates", "TemplateContract.html");
         var template = File.ReadAllText(templatePath);
 
         var fileName = $"Contrato - {customerContract.Customer.Name}";
@@ -193,8 +192,7 @@ public class PdfService(
 
     public async Task<PdfCoResponse> GeneratePdfTerminationFromTemplateAsync(CustomerContractModel customerContract)
     {
-        var basePath = AppContext.BaseDirectory;
-        var templatePath = Path.Combine(basePath, "..", "..", "..", "..", "BusesControl.Services", "v1", "Templates", "TemplateTerminationContract.html");
+        var templatePath = Path.Combine(AppContext.BaseDirectory, "v1", "Templates", "TemplateTerminationContract.html");
         var template = File.ReadAllText(templatePath);
 
         var fileName = $"Rescisão - {customerContract.Customer.Name}";

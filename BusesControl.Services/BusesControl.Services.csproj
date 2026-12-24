@@ -25,5 +25,23 @@
     <ProjectReference Include="..\BusesControl.Entities\BusesControl.Entities.csproj" />
     <ProjectReference Include="..\BusesControl.Persistences\BusesControl.Persistence.csproj" />
   </ItemGroup>
+	
+  <ItemGroup>
+    <None Update="v1\Templates\TemplateCode.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="v1\Templates\TemplateContract.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="v1\Templates\TemplateTerminationContract.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="v1\Templates\TemplateTwoFaCode.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="v1\Templates\TemplateWelcomeUserRegistration.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 
 </Project>
