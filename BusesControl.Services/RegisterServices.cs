@@ -19,6 +19,9 @@ public static class RegisterServices
         {
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase
         };
+
+        var isDevelopment = builder.Environment.IsDevelopment();
+
         builder.Services.AddSingleton(jsonSerializerOptions);
 
         var appSettingsSection = builder.Configuration.GetRequiredSection("AppSettings");
@@ -34,8 +37,8 @@ public static class RegisterServices
             options.ConfigurationOptions = new StackExchange.Redis.ConfigurationOptions
             {
                 EndPoints = { appSettingsValue!.Redis.Host },
-                Password = appSettingsValue!.Redis.Password,
-                Ssl = true,
+                Password = isDevelopment ? null : appSettingsValue!.Redis.Password,
+                Ssl = isDevelopment == false,
                 ConnectTimeout = 2000,
                 AsyncTimeout = 2000,
                 AbortOnConnectFail = false,
