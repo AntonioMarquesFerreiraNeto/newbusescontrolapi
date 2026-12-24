@@ -21,6 +21,7 @@ public class AppSettingsRedis
 {
     public int Expire { get; set; }
     public string Host { get; set; } = default!;
+    public string Password { get; set; } = default!;
 }
 
 public class AppSettingsViaCep

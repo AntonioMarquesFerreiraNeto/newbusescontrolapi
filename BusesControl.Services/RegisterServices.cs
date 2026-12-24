@@ -34,8 +34,11 @@ public static class RegisterServices
             options.ConfigurationOptions = new StackExchange.Redis.ConfigurationOptions
             {
                 EndPoints = { appSettingsValue!.Redis.Host },
-                ConnectTimeout = 1000,
-                AsyncTimeout = 1000,
+                Password = appSettingsValue!.Redis.Password,
+                Ssl = true,
+                ConnectTimeout = 2000,
+                AsyncTimeout = 2000,
+                AbortOnConnectFail = false,
             };
         });
 
