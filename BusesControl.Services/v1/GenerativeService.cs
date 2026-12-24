@@ -47,7 +47,7 @@ namespace BusesControl.Services.v1
                     StatusCodes.Status500InternalServerError
                 );
 
-                _logger.LogError("failed in post question, error details: {0}", await httpResponse.Content.ReadAsStringAsync());
+                _logger.LogError("falha ao enviar a pergunta, detalhes do erro : {0}", await httpResponse.Content.ReadAsStringAsync());
 
                 return default!;
             }
